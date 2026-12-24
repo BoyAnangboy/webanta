@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>webAnta — jasa pembuatan website untuk usaha kecil</title>
+<meta name="description" content="webAnta membuat website untuk usaha kecil, properti, pertanian, dan jasa profesional. Rapi di HP, siap dipakai jualan. Konsultasi gratis lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#5c1a2b; --maroon-900:#43121f; --maroon-800:#4d1626;
+    --gold:#c9a227; --gold-text:#8a6a0b; --gold-deep:#7a5c08; --gold-soft:#fbf3e4;
+    --ink:#1c1417; --muted:#5b5054; --bone:#fbf8f4; --line:#e9e1dc;
+    --wa:#0f6b37; --wa-soft:#eaf7f0; --wa-line:#bfe3cf;
+    --radius:14px; --radius-lg:20px;
+    --maxw:1120px;
+    --shadow-sm:0 1px 2px rgba(28,20,23,.05),0 2px 8px rgba(28,20,23,.04);
+    --shadow-md:0 18px 40px -24px rgba(92,26,43,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bone);color:var(--ink);line-height:1.62;overflow-x:hidden;
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  /* tekstur titik sangat halus */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(rgba(92,26,43,.05) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  .wrap{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  h1,h2,h3{color:var(--maroon);margin:0;letter-spacing:-.02em}
+  h1{font-size:clamp(29px,7vw,50px);font-weight:800;line-height:1.08;text-wrap:balance}
+  h2{font-size:clamp(23px,5.2vw,34px);font-weight:800;line-height:1.16;text-wrap:balance}
+  h3{font-size:clamp(16px,3.5vw,18.5px);font-weight:700;line-height:1.3}
+  p{margin:0}
+  a{color:inherit}
+  .serif{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);
+    border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:6px 13px;
+    font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon-900)}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold-deep);display:inline-block}
+
+  /* ---- pita manfaat: teks bergerak 28 detik ---- */
+  .marquee{position:relative;z-index:36;background:var(--maroon-900);color:#f4e9db;overflow:hidden;
+    margin:10px 12px;border:1px solid rgba(201,162,39,.35);border-radius:12px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%)}
+  .marquee .track{display:flex;width:max-content;animation:geser 28s linear infinite}
+  .marquee:hover .track,.marquee:focus-within .track,.marquee.touch .track{animation-play-state:paused}
+  .marquee ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+  .marquee li{display:inline-flex;align-items:center;gap:9px;padding:10px 20px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .marquee li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+  @keyframes geser{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+
+  /* ---- header lengket ---- */
+  header{position:sticky;top:0;z-index:40;background:rgba(251,248,244,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  header.scrolled{box-shadow:0 8px 22px -18px rgba(28,20,23,.5)}
+  .nav{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:inline-flex;align-items:baseline;text-decoration:none;line-height:1;padding:6px 0;gap:1px}
+  .brand .w1{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:21px;font-weight:800;letter-spacing:-.04em;color:var(--maroon)}
+  .brand .w2{font-family:"Lora",Georgia,serif;font-style:italic;font-size:22px;font-weight:600;color:var(--gold-deep);letter-spacing:-.02em}
+  .brand .bars{display:inline-flex;align-items:flex-end;gap:3px;margin-left:7px;transform:translateY(-3px)}
+  .brand .bars i{display:block;width:3.5px;border-radius:1px;background:var(--gold)}
+  .brand .bars i:nth-child(1){height:7px}
+  .brand .bars i:nth-child(2){height:11px}
+  .brand .bars i:nth-child(3){height:15px}
+  .brand .tag{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b5e62;font-weight:700;margin-top:5px}
+  .menu{display:none;gap:22px;margin-left:auto;font-size:14px;font-weight:600;color:#4b3f43}
+  .menu a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+  .menu a:hover{color:var(--maroon);border-bottom-color:var(--gold)}
+  .nav-cta{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;
+    border-radius:11px;border:1.5px solid var(--maroon);color:var(--maroon);background:transparent;
+    font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+  @media(min-width:980px){.menu{display:flex}.nav-cta{margin-left:20px}}
+
+  /* ---- hero ---- */
+  .hero{position:relative;overflow:hidden;padding:38px 0 34px;background:
+      radial-gradient(120% 90% at 88% 0%,rgba(201,162,39,.16),transparent 60%),
+      radial-gradient(90% 70% at 0% 100%,rgba(92,26,43,.06),transparent 65%)}
+  .hero-arc{position:absolute;z-index:1;border:1px solid rgba(201,162,39,.35);border-radius:50%;pointer-events:none}
+  .hero-arc.a{width:520px;height:520px;right:-220px;top:-200px}
+  .hero-arc.b{width:340px;height:340px;right:-140px;top:-60px;border-color:rgba(92,26,43,.12)}
+  .hero-grid{display:grid;gap:30px}
+  .hero h1{margin-top:16px;max-width:24ch}
+  .hero h1 .serif{color:var(--gold-text);font-size:.97em}
+  .hero .lead{margin-top:14px;font-size:clamp(14.5px,3.8vw,17px);color:var(--muted);max-width:54ch}
+  .hero .lead b{color:var(--maroon);font-weight:700}
+  .actions{display:grid;gap:10px;margin-top:24px}
+  @media(min-width:560px){.actions{display:flex;flex-wrap:wrap;gap:12px}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 20px;
+    border-radius:12px;font-weight:700;font-size:14.5px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;text-align:center}
+  .btn-wa{background:var(--wa);color:#fff;line-height:1.25}
+  .btn-wa span{display:block;text-wrap:balance}
+  .btn-wa:hover{background:#0b5730}
+  .btn-line{background:transparent;color:var(--maroon);border-color:var(--line)}
+  .btn-line:hover{border-color:var(--maroon)}
+  .actions .btn{width:100%}
+  .actions .btn-line{background:transparent;border:none;min-height:44px;padding:0;justify-content:flex-start;
+    color:var(--maroon);text-decoration:underline;text-decoration-color:rgba(92,26,43,.35);text-underline-offset:4px;font-size:13.5px}
+  @media(min-width:560px){.actions .btn{width:auto}}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;font-size:11.5px;color:var(--muted);font-weight:600}
+  .facts span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 10px;flex:1 1 auto;text-align:center}
+  .facts b{color:var(--maroon)}
+  .free-note{margin-top:10px;font-size:11.5px;color:#7c6f72;max-width:46ch}
+
+  /* mockup HP */
+  .visual{position:relative}
+  .phone{width:100%;max-width:296px;margin:0 auto;background:var(--maroon-900);border-radius:32px;padding:9px;box-shadow:var(--shadow-md);position:relative}
+  .phone::after{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:70px;height:6px;border-radius:99px;background:rgba(255,255,255,.22)}
+  .screen{background:#fffdfa;border-radius:24px;padding:14px 12px 16px;display:flex;flex-direction:column;gap:9px;min-height:404px}
+  .stat{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;color:#6d6165}
+  .stat .icons{display:inline-flex;align-items:center;gap:4px}
+  .st{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;color:#8a7b7f}
+  .who{display:flex;align-items:center;gap:8px}
+  .who .pic{width:30px;height:30px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-items:center;font-weight:800;font-size:11.5px}
+  .who b{display:block;font-size:12px;color:var(--maroon);line-height:1.2}
+  .who small{font-size:9.5px;color:#8a7b7f}
+  .thumb{height:86px;border-radius:12px;border:1px dashed var(--gold);background:var(--gold-soft);
+    display:grid;place-items:center;text-align:center;color:#6b4c05;font-weight:800;font-size:11.5px;padding:8px;line-height:1.45}
+  .rowline{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:10.5px;font-weight:600;color:#4b3f43}
+  .rowline b{color:var(--maroon)}
+  .screen .cta{margin-top:auto;background:var(--wa-soft);color:var(--wa);border:1.5px solid var(--wa-line);border-radius:11px;min-height:42px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+  .cap{margin-top:10px;text-align:center;font-size:11px;color:#7c6f72}
+  @media(min-width:980px){.hero{padding:62px 0 52px}.hero-grid{grid-template-columns:1fr 372px;gap:52px;align-items:center}.phone{max-width:320px}.visual{margin-top:18px}}
+
+  /* ---- seksi umum ---- */
+  section{position:relative;z-index:2;padding:52px 0;scroll-margin-top:76px}
+  .band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .dark{background:var(--maroon-900);color:#f4e9db;border-color:rgba(201,162,39,.3)}
+  .dark h2,.dark h3{color:#fff}
+  .sec-head{max-width:62ch}
+  .sec-head h2{margin-top:14px}
+  .sec-head p{margin-top:12px;color:var(--muted);font-size:15px}
+  .dark .sec-head p{color:#e2cdb8}
+  .rule{display:flex;align-items:center;gap:12px;color:var(--gold-deep);font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  .rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(201,162,39,.75),rgba(201,162,39,0))}
+
+  /* ---- slider ---- */
+  .slider{margin-top:26px;position:relative}
+  .slides{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .slides::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
+    overflow:hidden;box-shadow:var(--shadow-sm)}
+  .slide .top{padding:18px 18px 0}
+  .slide .sector{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)}
+  .slide h3{margin-top:8px;font-size:19px}
+  .slide p.t{margin-top:8px;color:var(--muted);font-size:14px}
+  .slide ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+  .slide li{font-size:13px;color:#4b3f43;padding-left:18px;position:relative}
+  .slide li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:2px;background:var(--gold-soft);border:1px solid rgba(201,162,39,.6)}
+  .slide .cta-row{padding:16px 18px 18px;display:flex;gap:10px;flex-wrap:wrap}
+  .slide .cta-row .btn{min-height:46px;font-size:13.5px;padding:0 16px;flex:1 1 auto}
+  .slide .strip{margin-top:16px;background:var(--bone);border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:8px;align-items:center;font-size:11px;color:#7c6f72}
+  .slide .strip i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;flex:0 0 auto}
+  @media(min-width:860px){.slide{flex:0 0 calc(50% - 7px)}}
+  @media(min-width:1100px){.slide{flex:0 0 calc(33.333% - 9.34px)}}
+  .s-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+  .dots{display:flex;gap:8px;align-items:center}
+  .dots button{position:relative;width:12px;height:12px;border-radius:50%;border:1px solid rgba(92,26,43,.35);background:transparent;padding:0;cursor:pointer}
+  .dots button::after{content:"";position:absolute;inset:-16px}
+  .dots button[aria-current="true"]{background:var(--gold);border-color:var(--gold-deep);width:28px;border-radius:99px}
+  .arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--maroon);font-size:16px;cursor:pointer;display:none;place-items:center}
+  @media(min-width:860px){.arrow{display:grid}}
+
+  /* ---- kartu umum ---- */
+  .grid3{display:grid;gap:14px;margin-top:26px}
+  @media(min-width:700px){.grid3{grid-template-columns:repeat(2,1fr);gap:16px}}
+  @media(min-width:1000px){.grid3{grid-template-columns:repeat(3,1fr)}}
+  .card{position:relative;background:#fff;border:1px solid #e3d8d2;border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,162,39,0))}
+  .card .num{width:32px;height:32px;border-radius:9px;background:var(--gold-soft);color:var(--gold-deep);display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:12px}
+  #untuk-siapa .sector-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:4px 0 14px;border:1px solid rgba(92,26,43,.1)}
+  .card p{margin-top:8px;color:var(--muted);font-size:14px}
+  .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .kw span{font-size:11.5px;color:#4b3f43;background:var(--bone);border:1px solid #e2d6cf;border-radius:99px;padding:3px 9px}
+  .card p.n{margin-top:10px;font-size:13.5px;color:var(--muted)}
+  .sec-no{font-family:"Lora",Georgia,serif;font-style:italic;font-size:14px;color:var(--gold-deep);margin-bottom:2px}
+  #untuk-siapa .card p.n{min-height:4em}
+
+  /* konsultasi */
+  .consult{margin-top:26px;background:linear-gradient(120deg,var(--maroon-900),var(--maroon));
+    border:1px solid rgba(201,162,39,.4);border-radius:var(--radius-lg);padding:24px 20px;color:#f6ead9;display:grid;gap:16px}
+  .consult h3{color:#fff;font-size:clamp(17px,4.2vw,21px)}
+  .consult p{color:#e6d2c0;font-size:13.5px;margin-top:8px;max-width:52ch}
+  .consult .small{font-size:12px;color:#dcc5b1;margin-top:8px;line-height:1.5}
+  .consult .btn{background:var(--gold);color:#2b1f05;min-height:52px;font-weight:800}
+  .consult .btn:hover{background:#d8b13a}
+  @media(min-width:760px){.consult{grid-template-columns:1fr auto;align-items:center;padding:26px 28px}.consult .btn{justify-self:end}}
+
+  /* contoh karya */
+  .shots{display:grid;gap:16px;margin-top:26px}
+  @media(min-width:760px){.shots{grid-template-columns:repeat(3,1fr)}}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+  .frame{display:block;background:#f3efea;padding:18px 10px 10px;position:relative;border-bottom:1px solid var(--line)}
+  .frame::before{content:"";position:absolute;top:8px;left:12px;width:34px;height:5px;border-radius:99px;background:#d8cfc9}
+  .frame img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid rgba(28,20,23,.08)}
+  figcaption{padding:14px 16px 18px}
+  figcaption b{display:block;color:var(--maroon);font-size:14.5px}
+  figcaption span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+  .tag{display:inline-block;margin-top:10px;background:var(--bone);border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:10.5px;font-weight:700;color:#6d5f63}
+
+  /* paket */
+  .pack{display:grid;gap:16px;margin-top:26px}
+  @media(min-width:860px){.pack{grid-template-columns:repeat(3,1fr)}}
+  .pack .card{display:flex;flex-direction:column}
+  .pack .price{margin-top:10px;font-size:21px;font-weight:800;color:var(--maroon)}
+  .pack .price small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+  .pack ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .pack li{position:relative;padding-left:22px;font-size:13.5px;color:#4b3f43}
+  .pack li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:7px;border-left:2.5px solid var(--gold-deep);border-bottom:2.5px solid var(--gold-deep);transform:rotate(-45deg)}
+  .pack .btn{margin-top:18px;width:100%;min-height:48px;font-size:13.5px}
+  .pack .note{font-size:11.5px;color:#7c6f72;margin-top:10px}
+
+  /* proses gelap */
+  .steps{display:grid;gap:14px;margin-top:26px}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);border-left:2px solid var(--gold);border-radius:14px;padding:20px}
+  .step em{display:block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e0bb6a;margin-bottom:8px}
+  .step b{display:block;color:#fff;font-size:16px}
+  .step p{margin-top:8px;font-size:13.5px;color:#e2cdb8}
+
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:13px}
+  details+details{margin-top:10px}
+  summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;color:var(--maroon);font-size:14px;
+    display:flex;gap:12px;align-items:flex-start;min-height:48px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;font-weight:800;color:var(--gold-deep);font-size:18px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 18px 18px;color:var(--muted);font-size:13.5px}
+
+  /* penutup */
+  .closing{background:var(--maroon-900);color:#f6ead9;border-radius:var(--radius-lg);padding:30px 22px;position:relative;overflow:hidden}
+  .closing::after{content:"";position:absolute;right:-120px;bottom:-160px;width:360px;height:360px;border:1px solid rgba(201,162,39,.35);border-radius:50%;pointer-events:none}
+  .closing h2{color:#fff;margin-top:12px}
+  .closing p{color:#e6d2c0;margin-top:12px;max-width:52ch;font-size:14.5px}
+  .closing .actions{margin-top:22px}
+  .closing .btn-line{color:#fff;border-color:rgba(255,255,255,.4)}
+
+  footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:34px;padding:42px 0 108px;font-size:12.5px;color:var(--muted);background:#fff}
+  footer .footer-grid{display:grid;gap:28px}
+  footer .footer-brand{max-width:34ch}
+  footer .footer-brand b{display:block;color:var(--maroon);font-size:19px;letter-spacing:-.02em}
+  footer .footer-brand .footer-web{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+  footer .footer-brand .footer-anta{font-family:"Lora",Georgia,serif;font-style:italic;color:var(--gold-deep);font-weight:600}
+  footer .footer-brand .footer-tag{display:block;margin-top:2px;color:#7c6f72;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  footer .footer-brand p{margin-top:12px;line-height:1.7}
+  footer .footer-col h3{font-size:12px;color:var(--maroon);letter-spacing:.12em;text-transform:uppercase;margin:0}
+  footer .footer-links{display:grid;gap:7px;margin-top:12px}
+  footer .footer-links a{text-decoration:none;color:var(--muted);min-height:30px;display:flex;align-items:center}
+  footer .footer-links a:hover{color:var(--maroon)}
+  footer .footer-mobile details{border:1px solid var(--line);border-radius:12px;background:#fff}
+  footer .footer-mobile details+details{margin-top:8px}
+  footer .footer-mobile summary{padding:13px 14px;min-height:44px;font-size:13px}
+  footer .footer-mobile .footer-links{padding:0 14px 13px;margin-top:0}
+  footer .footer-mobile .footer-links a{min-height:34px}
+  footer .footer-consult{margin-top:26px;padding:20px;border-radius:16px;background:var(--maroon-900);color:#f6ead9;border:1px solid rgba(201,162,39,.35)}
+  footer .footer-consult h3{color:#fff;font-size:18px;letter-spacing:-.01em;text-transform:none}
+  footer .footer-consult p{margin-top:7px;color:#e2cdb8;max-width:48ch}
+  footer .footer-consult .btn{margin-top:14px;background:var(--gold);color:#2b1f05;min-height:46px}
+  footer .footer-bottom{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px}
+  footer .footer-bottom b{color:var(--maroon)}
+  @media(min-width:760px){
+    footer .footer-grid{grid-template-columns:1.35fr repeat(3,1fr);gap:36px}
+    footer .footer-mobile{display:none}
+    footer .footer-consult{display:none}
+  }
+  @media(max-width:759px){footer .footer-desktop{display:none}}
+  .fine{margin-top:14px;font-size:11px;color:#8a7b7f;max-width:74ch}
+
+  /* tombol WA mengambang */
+  .fab{position:fixed;right:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;gap:8px;background:var(--wa);
+    color:#fff;text-decoration:none;border-radius:999px;padding:11px 15px 11px 12px;font-weight:800;font-size:12.5px;
+    box-shadow:0 10px 22px -10px rgba(15,107,55,.5);min-height:46px}
+  .fab svg{width:19px;height:19px;fill:#fff}
+  .fab .live{position:static;flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#ff4d4f;
+    box-shadow:0 0 0 2px #fff;animation:kedip 1.6s ease-in-out infinite}
+  .fab.dilihat .live{animation:none;opacity:.55}
+  @keyframes kedip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(.82)}}
+  @media (prefers-reduced-motion:reduce){.fab .live{animation:none}}
+  @media(min-width:900px){.fab{right:24px;bottom:24px}}
+  .proto{background:rgba(28,20,23,.85);color:#f4e9db;
+    font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-top-right-radius:8px}
+</style>
+</head>
+<body>
+<!-- pita manfaat, 28 detik per putaran -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <ul>
+      <li>Sekali bayar untuk pembuatan</li>
+      <li>Tanpa biaya bulanan dari webAnta</li>
+      <li>Rapi di HP lebih dulu</li>
+      <li>Progres proyek bisa dipantau</li>
+      <li>Konsultasi awal gratis</li>
+    </ul>
+    <ul>
+      <li>Sekali bayar untuk pembuatan</li>
+      <li>Tanpa biaya bulanan dari webAnta</li>
+      <li>Rapi di HP lebih dulu</li>
+      <li>Progres proyek bisa dipantau</li>
+      <li>Konsultasi awal gratis</li>
+    </ul>
+  </div>
+</div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#atas" aria-label="webAnta — beranda">
+      <span>
+        <span class="w1">web</span><span class="w2">Anta</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tag">dunia digital untukmu</span>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Navigasi utama">
+      <a href="#untuk-siapa">Untuk siapa</a>
+      <a href="#contoh">Contoh</a>
+      <a href="#paket">Paket</a>
+      <a href="#proses">Proses</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="#konsultasi">Tanya dulu</a>
+  </div>
+</header>
+
+<main id="atas">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:36px">
+    <span class="hero-arc a" aria-hidden="true"></span>
+    <span class="hero-arc b" aria-hidden="true"></span>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>Jasa pembuatan website</span>
+        <h1>Bisnis Anda punya cerita. <span class="serif">Dunia</span> perlu melihatnya.</h1>
+        <p class="lead"><b>webAnta membuat website</b> untuk usaha kecil, properti, pertanian, dan jasa profesional — rapi di HP, siap dipakai jualan dalam hitungan hari.</p>
+        <div class="actions">
+          <a class="btn btn-wa" href="#konsultasi"><span>Konsultasikan proyek Anda<br>sekarang (gratis)</span></a>
+          <a class="btn btn-line" href="#portofolio">Lihat contoh halaman</a>
+        </div>
+        <p class="free-note">Konsultasi 15 menit lewat WhatsApp · tanpa biaya, tanpa kewajiban membeli.</p>
+        <div class="facts">
+          <span><b>Mulai Rp350 rb</b> · sekali bayar</span>
+          <span>Dibalas di hari kerja</span>
+          <span>Domain &amp; hosting atas nama Anda</span>
+        </div>
+      </div>
+
+      <div class="visual">
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="stat"><span>9:41</span><span class="icons">
+              <svg width="12" height="8" viewBox="0 0 13 9" fill="currentColor"><rect x="0" y="6" width="2.2" height="3" rx=".6"/><rect x="3.2" y="4.2" width="2.2" height="4.8" rx=".6"/><rect x="6.4" y="2.4" width="2.2" height="6.6" rx=".6"/><rect x="9.6" y="0" width="2.2" height="9" rx=".6"/></svg>
+              <svg width="13" height="8" viewBox="0 0 14 9" fill="none"><rect x=".6" y=".6" width="10.4" height="7.8" rx="2" stroke="currentColor"/><rect x="1.6" y="1.6" width="6.4" height="5.8" rx="1" fill="currentColor"/><rect x="12.2" y="3" width="1.4" height="3" rx=".7" fill="currentColor"/></svg>
+            </span></div>
+            <div class="st"><span>webAnta.id/toko-anda</span><span>•••</span></div>
+            <div class="who"><span class="pic">TS</span><span><b>Toko Sari</b><small>Kue &amp; hampers · Bandung</small></span></div>
+            <div class="thumb">FOTO PRODUK UTAMA<br>(diisi foto asli Anda)</div>
+            <div class="rowline"><span>Katalog kue</span><b>12 produk</b></div>
+            <div class="rowline"><span>Harga mulai</span><b>Rp45 rb</b></div>
+            <div class="rowline"><span>Pesan</span><b>WhatsApp</b></div>
+            <div class="cta">Chat sekarang</div>
+          </div>
+        </div>
+        <p class="cap">Gambaran halaman di HP — isi disesuaikan usaha Anda</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNTUK SIAPA -->
+  <section class="band" id="untuk-siapa">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule">Untuk siapa</div>
+        <h2>Website bisa dipakai hampir semua jenis usaha.</h2>
+        <p>Bukan hanya toko online. Selama ada yang perlu dijelaskan ke calon pembeli, satu halaman rapi membantu.</p>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="sec-no">01</div>
+          <img class="sector-photo" src="assets/sektor/bisnis.jpg" alt="Pemilik usaha melayani pelanggan di toko" loading="eager" width="800" height="533">
+          <h3>Bisnis &amp; UMKM</h3>
+          <div class="kw"><span>profil usaha</span><span>katalog</span><span>pemesanan</span></div>
+          <p class="n">Kuliner, fashion, kerajinan, toko kelontong — produk terlihat rapi dan bisa langsung dipesan lewat chat.</p>
+        </div>
+        <div class="card">
+          <div class="sec-no">02</div>
+          <img class="sector-photo" src="assets/sektor/properti.jpg" alt="Rumah modern dengan halaman rapi" loading="eager" width="800" height="533">
+          <h3>Properti</h3>
+          <div class="kw"><span>rumah</span><span>tanah</span><span>vila &amp; apartemen</span></div>
+          <p class="n">Satu halaman berisi daftar unit, foto, spesifikasi, dan tombol bertanya — tidak perlu kirim brosur berulang.</p>
+        </div>
+        <div class="card">
+          <div class="sec-no">03</div>
+          <img class="sector-photo" src="assets/sektor/agri.jpg" alt="Lahan pertanian hijau di kawasan perbukitan" loading="eager" width="800" height="533">
+          <h3>Agrikultur</h3>
+          <div class="kw"><span>perkebunan</span><span>pertanian</span><span>peternakan</span></div>
+          <p class="n">Menjelaskan hasil panen, kapasitas pasokan, dan asal produk untuk pembeli yang butuh kepastian.</p>
+        </div>
+        <div class="card">
+          <div class="sec-no">04</div>
+          <img class="sector-photo" src="assets/sektor/profesional.jpg" alt="Ruang kerja profesional modern" loading="eager" width="800" height="533">
+          <h3>Perusahaan &amp; Profesional</h3>
+          <div class="kw"><span>company profile</span><span>portofolio</span><span>layanan</span></div>
+          <p class="n">CV, kontraktor, konsultan — menampilkan pengalaman dan layanan agar terlihat setara perusahaan besar.</p>
+        </div>
+        <div class="card">
+          <div class="sec-no">05</div>
+          <img class="sector-photo" src="assets/sektor/hospitality.jpg" alt="Resor dengan kolam renang dan area penginapan" loading="eager" width="800" height="533">
+          <h3>Pariwisata &amp; Hospitality</h3>
+          <div class="kw"><span>hotel</span><span>penginapan</span><span>destinasi</span></div>
+          <p class="n">Foto kamar atau destinasi, fasilitas, harga, dan jalur pemesanan dalam satu halaman.</p>
+        </div>
+        <div class="card">
+          <div class="sec-no">06</div>
+          <img class="sector-photo" src="assets/sektor/personal.jpg" alt="Potret profesional untuk halaman personal branding" loading="eager" width="800" height="533">
+          <h3>Personal Branding</h3>
+          <div class="kw"><span>kreator</span><span>konsultan</span><span>profesional</span></div>
+          <p class="n">Satu tautan untuk bio: profil singkat, karya, layanan, dan cara menghubungi Anda.</p>
+        </div>
+      </div>
+      <p class="fine" style="margin-top:14px">Foto stok dari Unsplash untuk ilustrasi bidang usaha — bukan foto proyek atau klien webAnta.</p>
+
+      <div class="consult" id="konsultasi">
+        <div>
+          <h3>Konsultasikan proyek Anda sekarang (gratis)</h3>
+          <p>Ceritakan usaha Anda dan apa yang ingin dicapai. Kami jawab dengan langkah paling masuk akal — termasuk kalau jawabannya "belum perlu website".</p>
+          <p class="small">Konsultasi 15 menit lewat WhatsApp · Senin–Sabtu, 09.00–20.00 WITA · tanpa kewajiban membeli.</p>
+        </div>
+        <a class="btn" href="#konsultasi">Chat WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTOH: slider -->
+  <section id="contoh">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule">Contoh penggunaan</div>
+        <h2>Tiga bentuk halaman yang paling sering dipakai.</h2>
+        <p>Geser untuk melihat papan lain. Isi setiap papan bisa diganti sesuai usaha Anda.</p>
+      </div>
+
+      <div class="slider">
+        <div class="slides" id="slides" tabindex="0" aria-label="Contoh halaman, geser ke samping">
+          <article class="slide">
+            <div class="top">
+              <div class="sector">Kuliner &amp; hampers</div>
+              <h3>Toko Sari — kue rumahan</h3>
+              <p class="t">Pembeli dari Instagram melihat katalog, harga, dan langsung memesan tanpa bertanya satu-satu.</p>
+              <ul><li>Katalog 12 produk dengan foto</li><li>Harga mulai dan pilihan ukuran</li><li>Tombol chat di atas, tengah, bawah</li></ul>
+            </div>
+            <div class="cta-row"><a class="btn btn-wa" href="#konsultasi">Tanya contoh ini</a></div>
+            <div class="strip"><i></i>Halaman di HP: 1 kolom, tombol chat terlihat tanpa digulir</div>
+          </article>
+
+          <article class="slide">
+            <div class="top">
+              <div class="sector">Fashion &amp; kerajinan</div>
+              <h3>Rumah Tenun — kain per helai</h3>
+              <p class="t">Foto kain, motif, ukuran, dan ketersediaan warna tersusun rapi seperti katalog toko besar.</p>
+              <ul><li>Galeri motif dengan nama</li><li>Panduan ukuran dan bahan</li><li>Formulir pesan singkat ke WhatsApp</li></ul>
+            </div>
+            <div class="cta-row"><a class="btn btn-wa" href="#konsultasi">Tanya contoh ini</a></div>
+            <div class="strip"><i></i>Cocok untuk penjual yang sering ditanya "motifnya apa saja?"</div>
+          </article>
+
+          <article class="slide">
+            <div class="top">
+              <div class="sector">Jasa &amp; profesional</div>
+              <h3>CV Karya Bangun — kontraktor</h3>
+              <p class="t">Pengalaman, daftar layanan, dan contoh pekerjaan dalam satu halaman yang membuat calon klien yakin.</p>
+              <ul><li>Profil singkat dan wilayah kerja</li><li>Contoh proyek dengan foto</li><li>Tombol minta penawaran</li></ul>
+            </div>
+            <div class="cta-row"><a class="btn btn-wa" href="#konsultasi">Tanya contoh ini</a></div>
+            <div class="strip"><i></i>Membantu saat calon klien membandingkan dua penyedia jasa</div>
+          </article>
+        </div>
+
+        <div class="s-nav">
+          <button class="arrow" type="button" id="prev" aria-label="Papan sebelumnya">‹</button>
+          <div class="dots" id="dots" role="tablist" aria-label="Pilih papan"></div>
+          <button class="arrow" type="button" id="next" aria-label="Papan berikutnya">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASALAH -->
+  <section class="band" id="masalah">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule">Kenapa terasa mentok</div>
+        <h2>Jualan lewat media sosial saja punya tiga batas.</h2>
+        <p>Bukan karena konten Anda kurang, tetapi karena media sosial dibuat untuk hiburan, bukan untuk memutuskan pembelian.</p>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="num">01</div><h3>Pertanyaan yang sama, berulang</h3><p>"Masih ada?" "Ukuran berapa?" "Harga berapa?" Anda menjawab satu per satu setiap hari.</p></div>
+        <div class="card"><div class="num">02</div><h3>Produk lama tenggelam</h3><p>Pembeli harus menggulir jauh untuk menemukan katalog. Yang laku hanya yang kebetulan baru diposting.</p></div>
+        <div class="card"><div class="num">03</div><h3>Bio hanya satu tautan</h3><p>Tautan di bio diarahkan ke mana? Kalau berantakan, calon pembeli berhenti di tengah jalan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUSI -->
+  <section id="solusi">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule">Yang berubah</div>
+        <h2>Satu halaman untuk semua produk Anda.</h2>
+        <p>Isinya boleh sama dengan Instagram. Yang berbeda susunannya: mengikuti cara orang memutuskan membeli.</p>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="num">01</div><h3>Katalog rapi</h3><p>Produk, foto, harga, ukuran dalam satu tampilan. Pembeli melihat semuanya tanpa bertanya.</p></div>
+        <div class="card"><div class="num">02</div><h3>Tombol chat di tempat yang tepat</h3><p>Tiga titik chat: atas, tengah, bawah. Tidak perlu mencari nomor di caption lama.</p></div>
+        <div class="card"><div class="num">03</div><h3>Terlihat seperti toko besar</h3><p>Usaha kecil tampil serapi toko mapan, sehingga kepercayaan naik sebelum percakapan pertama.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTOFOLIO -->
+  <section class="band" id="portofolio">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule">Contoh kerja</div>
+        <h2>Lihat bentuknya, bukan janjinya.</h2>
+        <p>Tiga contoh dari pekerjaan yang sudah dibuat. Nama lembaga dan klien disamarkan — ini contoh kemampuan kerja, bukan testimoni klien berbayar.</p>
+      </div>
+      <div class="shots">
+        <figure>
+          <span class="frame"><img src="assets/sitp.png" alt="Contoh aplikasi manajemen lembaga, tampilan modul pendidikan" loading="lazy"></span>
+          <figcaption><b>Aplikasi manajemen lembaga</b><span>12 modul: data, absensi, keuangan, laporan. Dirapikan untuk layar HP.</span><span class="tag">prototipe internal</span></figcaption>
+        </figure>
+        <figure>
+          <span class="frame"><img src="assets/progres.png" alt="Contoh halaman progres proyek dengan tiga tahap pembayaran" loading="lazy"></span>
+          <figcaption><b>Halaman progres proyek</b><span>Klien melihat tahapan, tugas selesai, dan nominal tagihan tiap tahap.</span><span class="tag">contoh sistem</span></figcaption>
+        </figure>
+        <figure>
+          <span class="frame"><img src="assets/papan.png" alt="Papan daftar tugas bertahap dengan penanda selesai" loading="lazy"></span>
+          <figcaption><b>Papan kerja bertahap</b><span>Daftar tugas yang tidak bisa diloncati — menjaga proses tetap urut.</span><span class="tag">contoh sistem</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAKET -->
+  <section id="paket">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule">Titik mulai</div>
+        <h2>Mulai dari yang paling kecil.</h2>
+        <p>Kami tidak menumpuk angka di halaman ini karena setiap usaha butuh isi berbeda. Yang kami pastikan: Anda tahu apa yang termasuk sebelum membayar.</p>
+      </div>
+      <div class="pack">
+        <div class="card">
+          <h3>Landing Kilat</h3>
+          <div class="price">mulai Rp350 rb<small>sekali bayar</small></div>
+          <ul><li>1 halaman, 5 bagian</li><li>Fokus tombol WhatsApp</li><li>Rapi di HP lebih dulu</li><li>Tanpa revisi desain tambahan</li></ul>
+          <a class="btn btn-line" href="#konsultasi">Tanya rincian</a>
+          <p class="note">Cocok untuk uji coba pertama.</p>
+        </div>
+        <div class="card">
+          <h3>Landing Pro</h3>
+          <div class="price">mulai Rp1,5 jt<small>sekali bayar</small></div>
+          <ul><li>Halaman lebih lengkap</li><li>Katalog produk + harga</li><li>Penyesuaian desain</li><li>Satu putaran revisi</li></ul>
+          <a class="btn btn-line" href="#konsultasi">Tanya rincian</a>
+          <p class="note">Untuk usaha yang produknya sudah banyak.</p>
+        </div>
+        <div class="card">
+          <h3>Website Growth</h3>
+          <div class="price">mulai Rp3,5 jt<small>sekali bayar</small></div>
+          <ul><li>Beberapa halaman</li><li>Profil usaha + produk</li><li>Halaman pendukung</li><li>Satu putaran revisi</li></ul>
+          <a class="btn btn-line" href="#konsultasi">Tanya rincian</a>
+          <p class="note">Untuk yang butuh lebih dari satu halaman.</p>
+        </div>
+      </div>
+      <p class="fine">Domain dan hosting dibayar langsung oleh Anda ke penyedia, sekitar Rp200–300 rb per tahun. webAnta tidak menalangi dan tidak menyewakan halaman.</p>
+    </div>
+  </section>
+
+  <!-- PROSES -->
+  <section class="dark" id="proses">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule" style="color:#e0bb6a">Alur kerja</div>
+        <h2>Tiga tahap, jelas ujungnya.</h2>
+        <p>Setiap tahap punya hasil yang bisa Anda periksa. Tidak ada pekerjaan yang berjalan tanpa persetujuan Anda di tahap sebelumnya.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><em>Tahap 1</em><b>Konsultasi &amp; komitmen</b><p>Bahas tujuan, isi, dan batas pekerjaan. Setelah jelas dan disepakati, pekerjaan dimulai.</p></div>
+        <div class="step"><em>Tahap 2</em><b>Riset &amp; desain</b><p>Struktur halaman dan rancangan tampilan Anda setujui lebih dulu — sebelum satu baris kode dibangun.</p></div>
+        <div class="step"><em>Tahap 3</em><b>Produksi &amp; peluncuran</b><p>Halaman dibangun, diuji di HP, lalu dipasang di domain Anda. Berkas dan akses diserahkan.</p></div>
+      </div>
+      <p class="fine" style="color:#c9b19f">Selama pengerjaan, Anda memegang satu tautan progres: setiap tugas yang selesai terlihat, termasuk yang belum.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule">Pertanyaan</div>
+        <h2>Keraguan yang wajar.</h2>
+      </div>
+      <details open>
+        <summary>Saya sudah punya Instagram, apakah masih perlu website?</summary>
+        <p>Instagram membuat orang menemukan Anda; website membuat mereka memutuskan membeli tanpa bertanya satu per satu. Keduanya berjalan bersamaan, bukan saling menggantikan.</p>
+      </details>
+      <details>
+        <summary>Saya tidak paham teknis sama sekali.</summary>
+        <p>Itu wajar. Yang kami minta hanya foto produk, daftar harga, dan nomor WhatsApp. Sisanya kami kerjakan, termasuk pemasangan di domain.</p>
+      </details>
+      <details>
+        <summary>Kalau isinya sama dengan Instagram, buang uang?</summary>
+        <p>Isi boleh sama; susunannya berbeda. Instagram mengurutkan berdasarkan waktu, halaman ini berdasarkan keputusan membeli: katalog, harga, lalu tombol chat.</p>
+      </details>
+      <details>
+        <summary>"Menarik" itu ukurannya apa?</summary>
+        <p>Tiga ukuran sederhana: terbuka di bawah 3 detik di HP, produk terlihat tanpa menggulir jauh, dan tombol chat terlihat tanpa dicari.</p>
+      </details>
+      <details>
+        <summary>Apakah ada biaya bulanan?</summary>
+        <p>Tidak dari webAnta untuk pembuatan. Domain dan hosting dibayar langsung oleh Anda ke penyedia, sekitar Rp200–300 rb per tahun. Tidak ada biaya bulanan tersembunyi.</p>
+      </details>
+      <details>
+        <summary>Berapa lama pengerjaannya?</summary>
+        <p>Landing Kilat 3–5 hari kerja setelah materi lengkap. Landing Pro 1–2 minggu. Website Growth 2–4 minggu.</p>
+      </details>
+      <details>
+        <summary>Kalau saya berhenti, apakah halaman hilang?</summary>
+        <p>Tidak. Domain dan hosting atas nama Anda, dan berkas halaman diserahkan. Anda tidak terkunci pada webAnta.</p>
+      </details>
+      <details>
+        <summary>Apakah konsultasinya benar-benar gratis?</summary>
+        <p>Ya, 15 menit lewat WhatsApp, tanpa biaya dan tanpa kewajiban membeli. Kalau setelah itu Anda belum perlu website, kami bilang apa adanya.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PENUTUP -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="closing">
+        <div class="rule" style="color:#e0bb6a">Mulai dari satu halaman</div>
+        <h2>Saatnya tampil lebih profesional dan dikenal lebih luas.</h2>
+        <p>Ceritakan usaha Anda, kami balas dengan langkah paling masuk akal. Konsultasi awal gratis, tanpa kewajiban membeli.</p>
+        <div class="actions">
+          <a class="btn btn-wa" href="#konsultasi"><span>Konsultasikan proyek Anda<br>sekarang (gratis)</span></a>
+          <a class="btn btn-line" href="#paket">Lihat paket</a>
+        </div>
+        <p class="fine" style="color:#bfa695;margin-top:16px">Senin–Sabtu, 09.00–20.00 WITA · dibalas biasanya di bawah 1 hari kerja.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid footer-desktop">
+      <div class="footer-brand">
+        <b><span class="footer-web">web</span><span class="footer-anta">Anta</span></b><span class="footer-tag">dunia digital untukmu</span>
+        <p>Jasa pembuatan website untuk usaha kecil, properti, pertanian, hospitality, perusahaan, dan personal branding.</p>
+      </div>
+      <div class="footer-col"><h3>Layanan</h3><div class="footer-links"><a href="#paket">Landing Kilat</a><a href="#paket">Landing Pro</a><a href="#paket">Website Growth</a><a href="#untuk-siapa">Website UMKM</a><a href="#untuk-siapa">Website Properti</a></div></div>
+      <div class="footer-col"><h3>Navigasi</h3><div class="footer-links"><a href="#atas">Beranda</a><a href="#untuk-siapa">Untuk siapa</a><a href="#contoh">Contoh penggunaan</a><a href="#portofolio">Portofolio</a><a href="#proses">Proses kerja</a><a href="#faq">FAQ</a></div></div>
+      <div class="footer-col"><h3>Bantuan</h3><div class="footer-links"><a href="#konsultasi">Konsultasi gratis 15 menit</a><a href="#proses">Cara kerja webAnta</a><a href="#faq">Pertanyaan umum</a><a href="#konsultasi">Progres proyek klien</a></div></div>
+    </div>
+    <div class="footer-mobile">
+      <div class="footer-brand"><b><span class="footer-web">web</span><span class="footer-anta">Anta</span></b><span class="footer-tag">dunia digital untukmu</span><p>Jasa pembuatan website untuk berbagai jenis usaha.</p></div>
+      <details><summary>Layanan</summary><div class="footer-links"><a href="#paket">Landing Kilat</a><a href="#paket">Landing Pro</a><a href="#paket">Website Growth</a><a href="#untuk-siapa">Website UMKM</a><a href="#untuk-siapa">Website Properti</a></div></details>
+      <details><summary>Navigasi</summary><div class="footer-links"><a href="#atas">Beranda</a><a href="#untuk-siapa">Untuk siapa</a><a href="#contoh">Contoh penggunaan</a><a href="#portofolio">Portofolio</a><a href="#proses">Proses kerja</a><a href="#faq">FAQ</a></div></details>
+      <details><summary>Bantuan &amp; konsultasi</summary><div class="footer-links"><a href="#konsultasi">Konsultasi gratis 15 menit</a><a href="#proses">Cara kerja webAnta</a><a href="#faq">Pertanyaan umum</a><a href="#konsultasi">Progres proyek klien</a></div></details>
+      <div class="footer-consult"><h3>Konsultasikan proyek Anda</h3><p>Ceritakan usaha dan kebutuhan website Anda. Konsultasi awal gratis, tanpa kewajiban membeli.</p><a class="btn" href="#konsultasi">Konsultasi gratis</a></div>
+    </div>
+    <div class="footer-bottom"><span><b>webAnta</b> · dunia digital untukmu</span><span>© 2026 webAnta · Semua hak dilindungi</span></div>
+    <p class="proto" style="position:static;background:none;color:#a1938f;padding:0;margin-top:10px;font-size:10px;letter-spacing:.12em">PROTOTIPE · V0.2</p>
+    <p class="fine">Prototipe tampilan untuk ditinjau. Nomor WhatsApp, domain, dan tautan sosial belum aktif. Harga adalah titik mulai; rincian termasuk/tidak termasuk dikirim saat konsultasi.</p>
+  </div>
+</footer>
+
+<a class="fab" href="#konsultasi" aria-label="Konsultasi gratis lewat WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.94-4.39-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.37.26-.29.58-.36.77-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.26.09 1.67.79 1.96.93.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+  <span class="live" aria-hidden="true"></span>Konsultasi gratis
+</a>
+
+
+<script>
+  // header: bayangan saat digulir (judul tidak ikut bergeser)
+  (function(){
+    var h = document.getElementById('header'), on = false;
+    addEventListener('scroll', function(){
+      var s = scrollY > 8;
+      if (s !== on) { on = s; h.classList.toggle('scrolled', s); }
+    }, {passive:true});
+  })();
+
+  // pita berhenti saat disentuh
+  // tombol mengambang: sembunyi selama CTA utama masih terlihat
+  (function(){
+    var fab = document.querySelector('.fab');
+    var hero = document.querySelector('.hero');
+    var btn = document.querySelector('.hero .btn-wa');
+    if (!fab || !hero || !btn) return;
+    fab.style.transition = 'opacity .2s ease, transform .2s ease';
+    function update(){
+      var batas = btn.getBoundingClientRect().bottom + scrollY - 40;
+      var show = scrollY > batas;
+      fab.style.opacity = show ? '1' : '0';
+      fab.style.transform = show ? 'none' : 'translateY(8px)';
+      fab.style.pointerEvents = show ? 'auto' : 'none';
+    }
+    addEventListener('scroll', update, {passive:true});
+    addEventListener('resize', update);
+    update();
+    ['pointerdown','focus'].forEach(function(e){
+      fab.addEventListener(e, function(){ fab.classList.add('dilihat'); }, {once:true});
+    });
+  })();
+
+  (function(){
+    var m = document.querySelector('.marquee');
+    if (!m) return;
+    ['touchstart','pointerdown'].forEach(function(e){
+      m.addEventListener(e, function(){ m.classList.add('touch'); }, {passive:true});
+    });
+    m.addEventListener('pointerleave', function(){ m.classList.remove('touch'); });
+  })();
+
+  // slider: geser manual, titik & panah
+  (function(){
+    var box = document.getElementById('slides');
+    var slides = Array.prototype.slice.call(box.children);
+    var dots = document.getElementById('dots');
+    var prev = document.getElementById('prev');
+    var next = document.getElementById('next');
+    var n = slides.length;
+
+    function perView(){ return innerWidth >= 1100 ? 3 : innerWidth >= 860 ? 2 : 1; }
+    function pages(){ return Math.max(1, n - perView() + 1); }
+    function currentIndex(){
+      var idx = 0, best = Infinity;
+      slides.forEach(function(s, i){
+        var d = Math.abs(s.offsetLeft - box.scrollLeft);
+        if (d < best - 1) { best = d; idx = i; }
+      });
+      return idx;
+    }
+    function build(){
+      dots.innerHTML = '';
+      for (var i = 0; i < pages(); i++){
+        (function(i){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('role','tab');
+          b.setAttribute('aria-label','Papan ' + (i+1));
+          b.addEventListener('click', function(){ go(i); });
+          dots.appendChild(b);
+        })(i);
+      }
+      mark();
+    }
+    function mark(){
+      var cur = Math.min(currentIndex(), pages() - 1);
+      Array.prototype.forEach.call(dots.children, function(b, i){
+        b.setAttribute('aria-current', i === cur ? 'true' : 'false');
+      });
+    }
+    function go(i){
+      i = Math.max(0, Math.min(i, pages() - 1));
+      box.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
+    }
+    box.addEventListener('scroll', function(){ requestAnimationFrame(mark); }, {passive:true});
+    prev.addEventListener('click', function(){ go(currentIndex() - 1); });
+    next.addEventListener('click', function(){ go(currentIndex() + 1); });
+    addEventListener('resize', build);
+    build();
+  })();
+</script>
+</body>
+</html>

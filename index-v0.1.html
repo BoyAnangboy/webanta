@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>webAnta — your digital growth partner</title>
+<meta name="description" content="webAnta membuat satu halaman jualan rapi untuk bio Instagram dan TikTok: katalog, harga, dan tombol chat dalam satu tempat. Mulai Rp350 rb.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="maroon"]{
+    /* Tema A — Marun & Emas (paling beda dari navy+oranye) */
+    --navy:#5c1a2b; --navy-900:#43121f; --ink:#1c1417; --muted:#5b5054;
+    --accent:#c9a227; --accent-text:#8a6a0b; --accent-deep:#7a5c08; --accent-soft:#fbf3e4; --line:#e8e1e3; --on-accent:#241a0e;
+    --bg:#ffffff; --slate:#f7f4f4; --slate-2:#fbf9f9;
+    --wa:#25d366; --wa-dark:#0f6b37;
+    --radius:16px; --radius-lg:22px;
+    --shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.1);
+    --shadow-md:0 10px 30px -12px rgba(35,56,118,.25);
+    --maxw:1120px;
+  }
+  [data-theme="forest"]{
+    /* Tema B — Hijau Hutan & Terakota */
+    --navy:#1f3d2b; --navy-900:#162c1f; --ink:#131a15; --muted:#4f5a53;
+    --accent:#d97757; --accent-text:#a9482a; --accent-deep:#8f3a20; --accent-soft:#f7ebe6; --line:#e2e6e2; --on-accent:#241a0e;
+    --slate:#f3f6f2; --slate-2:#f8faf7;
+  }
+  [data-theme="toska"]{
+    /* Tema C — Arang & Toska */
+    --navy:#152a2e; --navy-900:#0d1f22; --ink:#101a1c; --muted:#4d5a5d;
+    --accent:#2fa3a0; --accent-text:#0f6e6b; --accent-deep:#0b5b58; --accent-soft:#e7f4f3; --line:#e0e7e7; --on-accent:#241a0e;
+    --slate:#f2f6f6; --slate-2:#f7fafa;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(35,56,118,.055) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  h1,h2,h3{color:var(--navy);margin:0;line-height:1.12;letter-spacing:-.02em}
+  h1{font-size:clamp(28px,6.9vw,48px);font-weight:800;text-wrap:balance;max-width:22ch}
+  h2{font-size:clamp(24px,5.4vw,36px);font-weight:800}
+  h3{font-size:clamp(17px,3.6vw,20px);font-weight:700}
+  p{margin:0}
+  a{color:inherit}
+  em.serif{font-family:"Lora",Georgia,serif;font-style:italic;color:var(--accent-text);font-weight:600}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);
+    border:1px solid rgba(244,149,35,.35);border-radius:999px;padding:7px 14px;
+    font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-900);
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent-deep);display:inline-block}
+
+  /* ---- bar atas ---- */
+  .topbar{background:var(--accent);color:var(--on-accent);font-size:12.5px;font-weight:600;letter-spacing:.01em}
+  .topbar .wrap{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 20px;text-align:center;flex-wrap:wrap}
+  .topbar b{font-weight:800}
+  .topbar .dot{opacity:.5}
+  @media(max-width:520px){.topbar .dot{display:none}.topbar .wrap{flex-direction:column;gap:2px;padding:8px 16px;line-height:1.35}}
+
+  /* ---- navigasi ---- */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--navy);text-decoration:none;letter-spacing:-.02em}
+  .brand .mark{width:32px;height:32px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
+  .brand small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5b6474;font-weight:700;line-height:1.1}
+  .menu{display:none;gap:26px;margin-left:auto;font-size:14.5px;font-weight:600;color:#344054}
+  .menu a{text-decoration:none;padding:8px 0}
+  .menu a:hover{color:var(--navy)}
+  .nav-cta{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:11px;border:1.5px solid var(--navy);color:var(--navy);background:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+  @media(min-width:900px){
+    .menu{display:flex}
+    .nav-cta{margin-left:24px}
+  }
+
+  /* ---- hero ---- */
+  .hero{padding:44px 0 20px}
+  .hero-grid{display:grid;gap:34px}
+  .hero h1{margin:18px 0 0;max-width:24ch}
+  .hero .lead{margin-top:16px;font-size:clamp(15px,3.9vw,17.5px);color:var(--muted);max-width:56ch}
+  .hero-actions{display:grid;gap:10px;margin-top:26px}
+  @media(min-width:520px){.hero-actions{display:flex;flex-wrap:wrap;gap:12px}}
+  .hero-actions .btn{width:100%}
+  @media(min-width:520px){.hero-actions .btn{width:auto}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:13px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+  .btn-wa{background:var(--wa-dark);color:#fff;box-shadow:var(--shadow-md)}
+  .btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;font-size:12.5px;color:#5b6474;font-weight:600;line-height:1.5}
+  .hero-facts span{display:inline-flex;align-items:center;gap:6px}
+  .hero-facts b{color:var(--navy)}
+
+  /* telepon tiruan */
+  .phone{
+    width:100%;max-width:300px;margin:0 auto;background:var(--navy-900);border-radius:34px;padding:10px;
+    box-shadow:0 26px 60px -24px rgba(35,56,118,.45);position:relative;
+  }
+  .phone::after{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:76px;height:7px;border-radius:99px;background:rgba(255,255,255,.22)}
+  .screen{background:#fbfcfe;border-radius:26px;overflow:hidden;padding:16px 14px 18px;min-height:430px;display:flex;flex-direction:column;gap:10px}
+  .screen .stat{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:700;color:#475467;letter-spacing:.02em}
+  .screen .stat .icons{display:inline-flex;align-items:center;gap:5px;color:#475467}
+  .screen .st{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;color:var(--muted)}
+  .screen .avatar{display:flex;align-items:center;gap:8px}
+  .screen .avatar .pic{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#4f6bb8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+  .screen .avatar b{font-size:12.5px;color:var(--navy);display:block;line-height:1.2}
+  .screen .avatar small{font-size:10px;color:var(--muted)}
+  .screen .thumb{height:104px;border-radius:14px;background:linear-gradient(135deg,var(--accent-soft),#fff);border:1px dashed var(--accent);display:grid;place-items:center;color:var(--accent-deep);font-weight:800;font-size:12px;text-align:center;padding:10px}
+  .screen .row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:11.5px;font-weight:600;color:#344054}
+  .screen .row b{color:var(--navy)}
+  .screen .cta{margin-top:auto;background:#eaf7f0;color:var(--wa-dark);border:1.5px solid #bfe3cf;border-radius:12px;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;gap:8px}
+  .phone-caption{margin-top:12px;text-align:center;font-size:11.5px;color:var(--muted)}
+  .hero-visual{position:relative}
+  .chip{display:none}
+  @media(min-width:900px){
+    .chip{display:block;position:static;margin:14px auto 0;max-width:300px;background:#fff;border:1px solid var(--line);
+      border-radius:16px;padding:12px 14px;box-shadow:0 18px 34px -26px rgba(35,56,118,.5)}
+    .chip b{display:block;font-size:12.5px;color:var(--navy)}
+    .chip span{display:block;margin-top:3px;font-size:11px;line-height:1.45;color:#5b6474}
+  }
+  @media(min-width:900px){
+    .hero{padding:64px 0 30px}
+    .hero-grid{grid-template-columns:1fr 380px;align-items:center;gap:48px;justify-content:space-between}
+    .phone{max-width:320px}
+  }
+
+  /* ---- seksi umum ---- */
+  section{padding:52px 0}
+  .sec-head{max-width:60ch}
+  .sec-head h2{margin-top:14px}
+  .sec-head p{margin-top:12px;color:var(--muted);font-size:15.5px}
+  .band{background:var(--slate-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid3{display:grid;gap:16px;margin-top:26px}
+  @media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr);gap:20px}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm)}
+  .card .num{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent-deep);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:14px}
+  .card p{margin-top:8px;color:var(--muted);font-size:14.5px}
+  .card h3{font-size:17px}
+
+  /* contoh karya */
+  .shots{display:grid;gap:18px;margin-top:26px}
+  @media(min-width:760px){.shots{grid-template-columns:repeat(3,1fr)}}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+  figure .frame{display:block;background:var(--slate);padding:10px}
+  figure img{display:block;width:100%;height:auto;border-radius:10px}
+  figure figcaption{padding:14px 16px 18px}
+  figure b{display:block;color:var(--navy);font-size:15px}
+  figure span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+  .tag{display:inline-block;margin-top:10px;background:var(--slate);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700;color:#475467}
+
+  /* paket */
+  .pack{display:grid;gap:16px;margin-top:26px}
+  @media(min-width:860px){.pack{grid-template-columns:repeat(3,1fr)}}
+  .pack .card{display:flex;flex-direction:column}
+  .pack .price{margin-top:10px;font-size:22px;font-weight:800;color:var(--navy)}
+  .pack .price small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+  .pack ul{margin:14px 0 0;padding-left:0;list-style:none;display:grid;gap:9px}
+  .pack li{position:relative;padding-left:24px;font-size:14px;color:#344054}
+  .pack li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+  .pack .btn{margin-top:18px;width:100%}
+  .pack .note{font-size:12px;color:var(--muted);margin-top:10px}
+
+  /* proses */
+  .steps{display:grid;gap:14px;margin-top:26px;counter-reset:s}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:20px}
+  .step b{display:block;color:var(--navy);font-size:15.5px}
+  .step em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+  .step p{margin-top:8px;font-size:14px;color:var(--muted)}
+
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;margin-top:12px}
+  details+details{margin-top:10px}
+  summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;color:var(--navy);font-size:14.5px;display:flex;gap:12px;align-items:flex-start;min-height:48px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;font-weight:800;color:var(--accent);font-size:19px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 18px 18px;color:var(--muted);font-size:14px}
+
+  /* cta */
+  .cta{background:var(--navy);color:#fff;border-radius:var(--radius-lg);padding:34px 24px;margin:0 0 10px}
+  .cta h2{color:#fff}
+  .cta p{color:#d3dcf5;margin-top:12px;max-width:52ch;font-size:15px}
+  .cta .btn-ghost{background:#fff;border-color:#fff;color:var(--navy)}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 104px;color:var(--muted);font-size:13px}
+  footer .cols{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between}
+  footer b{color:var(--navy)}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--navy)}
+  .fine{margin-top:16px;font-size:11.5px;color:#98a2b3;max-width:70ch}
+
+  /* tombol WA mengambang */
+  .fab{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:9px;background:var(--wa-dark);color:#fff;text-decoration:none;border-radius:999px;padding:12px 18px 12px 14px;font-weight:700;font-size:13.5px;box-shadow:0 14px 28px -10px rgba(18,140,75,.6);min-height:48px}
+  .fab svg{width:20px;height:20px;fill:#fff}
+  @media(min-width:900px){.fab{right:26px;bottom:26px}}
+
+  .themepick{position:fixed;left:10px;bottom:10px;z-index:61;display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 8px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);font-size:11px;font-weight:700;color:var(--muted)}
+  @media(max-width:420px){.themepick span{display:none}}
+  .themepick span{letter-spacing:.08em;text-transform:uppercase;font-size:9.5px;padding-left:4px}
+  .themepick button{font:inherit;font-size:10.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 8px;min-height:44px;cursor:pointer;white-space:nowrap}
+  .themepick button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  /* watermark prototipe */
+  .proto{position:fixed;right:0;bottom:0;z-index:60;background:#111827;color:#f9fafb;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-top-left-radius:8px;opacity:.85}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><b>Sekali bayar</b> untuk pembuatan</span><span class="dot">·</span>
+    <span>Tanpa biaya bulanan dari kami</span><span class="dot">·</span>
+    <span>Mulai <b>Rp350 rb</b></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#atas">
+      <span class="mark">W</span>
+      <span>webAnta<small>digital growth partner</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#masalah">Masalah</a>
+      <a href="#solusi">Solusi</a>
+      <a href="#contoh">Contoh</a>
+      <a href="#paket">Paket</a>
+      <a href="#proses">Proses</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="#kontak">Hubungi</a>
+  </div>
+</header>
+
+<main id="atas">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>Untuk pelaku usaha di IG &amp; TikTok</span>
+        <h1>Penonton IG dan TikTok Anda sudah banyak. Beri mereka <em class="serif">satu pintu</em> untuk membeli.</h1>
+        <p class="lead">webAnta membuat satu halaman jualan rapi untuk bio Instagram atau TikTok: semua produk, harga, dan tombol chat dalam satu tempat — pembeli tidak perlu menggulir postingan lama.</p>
+        <div class="hero-actions">
+          <a class="btn btn-wa" href="#kontak">Chat lewat WhatsApp</a>
+          <a class="btn btn-ghost" href="#contoh">Lihat contoh halaman</a>
+        </div>
+        <div class="hero-facts">
+          <span><b>Mulai Rp350 rb</b> · sekali bayar</span>
+          <span>Dibalas di hari kerja</span>
+          <span>Domain &amp; hosting atas nama Anda</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="stat"><span>9:41</span><span class="icons"><svg width="13" height="9" viewBox="0 0 13 9" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="2.4" height="3" rx=".6"/><rect x="3.4" y="4.2" width="2.4" height="4.8" rx=".6"/><rect x="6.8" y="2.4" width="2.4" height="6.6" rx=".6"/><rect x="10.2" y="0" width="2.4" height="9" rx=".6"/></svg><svg width="14" height="9" viewBox="0 0 14 9" fill="currentColor" aria-hidden="true"><rect x="0" y=".6" width="11.6" height="7.8" rx="2"/><rect x="12.2" y="3" width="1.6" height="3" rx=".8"/><rect x="1.4" y="2" width="8" height="5" rx="1.2" fill="#fff"/></svg></span></div>
+            <div class="st"><span>webAnta.id/toko-anda</span><span>▮▮▮</span></div>
+            <div class="avatar">
+              <span class="pic">TS</span>
+              <span><b>Toko Sari</b><small>Kue &amp; hampers · Bandung</small></span>
+            </div>
+            <div class="thumb">FOTO PRODUK UTAMA<br>(diisi foto asli Anda)</div>
+            <div class="row"><span>Katalog kue</span><b>12 produk</b></div>
+            <div class="row"><span>Harga mulai</span><b>Rp45 rb</b></div>
+            <div class="row"><span>Pesan</span><b>WhatsApp</b></div>
+            <div class="cta">Chat sekarang</div>
+          </div>
+        </div>
+        <p class="phone-caption">Gambaran halaman di HP — isi disesuaikan usaha Anda</p>
+        <div class="chip">
+          <b>Progres bisa dipantau</b>
+          <span>Setiap tugas yang selesai terlihat lewat satu tautan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MASALAH -->
+  <section class="band" id="masalah">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>Kenapa terasa mentok</span>
+        <h2>Jualan dari media sosial saja punya tiga batas.</h2>
+        <p>Bukan karena konten Anda kurang. Tapi karena media sosial dirancang untuk hiburan, bukan untuk memutuskan pembelian.</p>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Pertanyaan yang sama, berulang</h3>
+          <p>"Ini masih ada?" "Ukuran berapa?" "Harga berapa?" Anda menjawab satu per satu setiap hari, dan sebagian pembeli pergi sebelum dibalas.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Produk lama tenggelam</h3>
+          <p>Pembeli harus menggulir jauh ke bawah untuk menemukan katalog. Yang laku hanya yang kebetulan baru diposting.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Bio hanya satu tautan</h3>
+          <p>Tautan di bio diarahkan ke mana? Kalau ke profil lain atau katalog yang berantakan, calon pembeli berhenti di tengah jalan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SOLUSI -->
+  <section id="solusi">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>Satu halaman, tiga pekerjaan</span>
+        <h2>Bukan menambah repot. Mengganti cara pembeli bertanya.</h2>
+        <p>Isinya boleh sama dengan Instagram Anda. Yang berbeda: susunannya mengikuti cara orang memutuskan membeli, bukan urutan waktu posting.</p>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Katalog rapi</h3>
+          <p>Produk, foto, harga, ukuran dalam satu tampilan. Pembaca yang sama bisa melihat semuanya tanpa bertanya.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Tombol chat di tempat yang tepat</h3>
+          <p>Tiga titik chat: atas, tengah, bawah. Pembeli tidak perlu mencari nomor Anda di caption lama.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Kesan lebih yakin</h3>
+          <p>Usaha kecil terlihat serapi toko besar. Kepercayaan naik sebelum percakapan pertama dimulai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONTOH -->
+  <section class="band" id="contoh">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>Contoh kerja</span>
+        <h2>Lihat bentuknya, bukan janjinya.</h2>
+        <p>Tiga contoh nyata dari pekerjaan yang sudah dibuat. Nama lembaga dan klien disamarkan — ini contoh kemampuan kerja, bukan testimoni klien berbayar.</p>
+      </div>
+      <div class="shots">
+        <figure>
+          <span class="frame"><img src="assets/sitp.png" alt="Contoh aplikasi manajemen pesantren, tampilan modul pendidikan" loading="lazy"></span>
+          <figcaption>
+            <b>Aplikasi manajemen lembaga</b>
+            <span>12 modul: data santri, absensi, keuangan, laporan. Dirapikan untuk layar HP.</span>
+            <span class="tag">prototipe internal</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <span class="frame"><img src="assets/progres.png" alt="Contoh halaman progres proyek klien dengan tiga tahap pembayaran" loading="lazy"></span>
+          <figcaption>
+            <b>Halaman progres proyek</b>
+            <span>Klien melihat tahapan, tugas selesai, dan nominal tagihan tiap tahap.</span>
+            <span class="tag">contoh sistem</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <span class="frame"><img src="assets/papan.png" alt="Papan daftar tugas bertahap dengan penanda selesai" loading="lazy"></span>
+          <figcaption>
+            <b>Papan kerja bertahap</b>
+            <span>Daftar tugas yang tidak bisa diloncati — dipakai menjaga proses tetap urut.</span>
+            <span class="tag">contoh sistem</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PAKET -->
+  <section id="paket">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>Titik mulai</span>
+        <h2>Mulai dari yang paling kecil.</h2>
+        <p>Kami tidak menumpuk angka di halaman ini karena setiap usaha butuh isi berbeda. Yang kami pastikan: Anda tahu apa yang termasuk sebelum membayar.</p>
+      </div>
+      <div class="pack">
+        <div class="card">
+          <h3>Landing Kilat</h3>
+          <div class="price">mulai Rp350 rb<small>sekali bayar</small></div>
+          <ul>
+            <li>1 halaman, 5 bagian</li>
+            <li>Fokus tombol WhatsApp</li>
+            <li>Rapi di HP lebih dulu</li>
+            <li>Tanpa revisi desain tambahan</li>
+          </ul>
+          <a class="btn btn-ghost" href="#kontak">Tanya rincian</a>
+          <p class="note">Cocok untuk uji coba pertama.</p>
+        </div>
+        <div class="card">
+          <h3>Landing Pro</h3>
+          <div class="price">mulai Rp1,5 jt<small>sekali bayar</small></div>
+          <ul>
+            <li>Halaman lebih lengkap</li>
+            <li>Katalog produk + harga</li>
+            <li>Penyesuaian desain</li>
+            <li>Satu putaran revisi</li>
+          </ul>
+          <a class="btn btn-ghost" href="#kontak">Tanya rincian</a>
+          <p class="note">Untuk usaha yang produknya sudah banyak.</p>
+        </div>
+        <div class="card">
+          <h3>Website Growth</h3>
+          <div class="price">mulai Rp3,5 jt<small>sekali bayar</small></div>
+          <ul>
+            <li>Beberapa halaman</li>
+            <li>Profil usaha + produk</li>
+            <li>Halaman pendukung</li>
+            <li>Satu putaran revisi</li>
+          </ul>
+          <a class="btn btn-ghost" href="#kontak">Tanya rincian</a>
+          <p class="note">Untuk yang butuh lebih dari satu halaman.</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px;font-size:12.5px;color:var(--muted)">Domain dan hosting dibayar langsung oleh Anda ke penyedia, sekitar Rp200–300 rb per tahun. Kami tidak menalangi dan tidak menyewakan halaman.</p>
+    </div>
+  </section>
+
+  <!-- 6. PROSES -->
+  <section class="band" id="proses">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>Alur kerja</span>
+        <h2>Tiga tahap, jelas ujungnya.</h2>
+        <p>Setiap tahap punya hasil yang bisa Anda periksa. Tidak ada pekerjaan yang berjalan tanpa persetujuan Anda di tahap sebelumnya.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <em>Tahap 1</em>
+          <b>Konsultasi &amp; komitmen</b>
+          <p>Bahas tujuan, isi, dan batas pekerjaan. Setelah jelas dan disepakati, pekerjaan dimulai.</p>
+        </div>
+        <div class="step">
+          <em>Tahap 2</em>
+          <b>Riset &amp; desain</b>
+          <p>Struktur halaman dan rancangan tampilan Anda setujui lebih dulu — sebelum satu baris kode dibangun.</p>
+        </div>
+        <div class="step">
+          <em>Tahap 3</em>
+          <b>Produksi &amp; peluncuran</b>
+          <p>Halaman dibangun, diuji di HP, lalu dipasang di domain Anda. Berkas dan akses diserahkan.</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px;font-size:13px;color:var(--muted)">Selama pengerjaan, Anda memegang satu tautan progres: setiap tugas yang selesai terlihat, termasuk yang belum.</p>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>Yang paling sering ditanya</span>
+        <h2>Keraguan yang wajar.</h2>
+      </div>
+
+      <details open>
+        <summary>Saya sudah punya Instagram, apakah masih perlu?</summary>
+        <p>Instagram membuat orang menemukan Anda; halaman ini membuat mereka memutuskan membeli tanpa bertanya satu per satu. Keduanya berjalan bersamaan, bukan saling menggantikan.</p>
+      </details>
+      <details>
+        <summary>Saya tidak paham teknis sama sekali.</summary>
+        <p>Itu wajar. Yang kami minta hanya foto produk, daftar harga, dan nomor WhatsApp. Sisanya kami kerjakan, termasuk pemasangan di domain.</p>
+      </details>
+      <details>
+        <summary>Kalau isinya sama dengan Instagram, buang uang?</summary>
+        <p>Isi boleh sama; susunannya berbeda. Instagram mengurutkan berdasarkan waktu, halaman ini berdasarkan keputusan membeli: katalog, harga, lalu tombol chat.</p>
+      </details>
+      <details>
+        <summary>"Menarik" itu seperti apa ukurannya?</summary>
+        <p>Tiga ukuran sederhana: terbuka di bawah 3 detik di HP, produk terlihat tanpa menggulir jauh, dan tombol chat terlihat tanpa dicari.</p>
+      </details>
+      <details>
+        <summary>Apakah ada biaya bulanan?</summary>
+        <p>Tidak dari kami untuk pembuatan. Domain dan hosting dibayar langsung oleh Anda ke penyedia, sekitar Rp200–300 rb per tahun. Tidak ada biaya bulanan tersembunyi.</p>
+      </details>
+      <details>
+        <summary>Berapa lama pengerjaannya?</summary>
+        <p>Landing Kilat 3–5 hari kerja setelah materi lengkap. Landing Pro 1–2 minggu. Website Growth 2–4 minggu.</p>
+      </details>
+      <details>
+        <summary>Kalau saya berhenti, apakah halaman hilang?</summary>
+        <p>Tidak. Domain dan hosting atas nama Anda, dan berkas halaman diserahkan. Anda tidak terkunci pada kami.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 8. CTA -->
+  <section id="kontak" style="padding-top:10px">
+    <div class="wrap">
+      <div class="cta">
+        <span class="eyebrow" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff"><i></i>Mulai dari satu halaman</span>
+        <h2 style="margin-top:16px">Ceritakan usaha Anda, kami balas dengan langkah paling masuk akal.</h2>
+        <p>Termasuk kalau jawabannya "belum perlu website". Tidak ada paksaan, tidak ada biaya konsultasi.</p>
+        <div class="cta-actions">
+          <a class="btn btn-ghost" href="#kontak">Chat lewat WhatsApp</a>
+          <a class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.45)" href="#paket">Lihat paket</a>
+        </div>
+        <p style="margin-top:18px;font-size:12.5px;color:#cfc3c7">Jam balas: Senin–Sabtu, 09.00–20.00 WITA · dibalas biasanya di bawah 1 hari kerja</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div style="max-width:34ch">
+        <b>webAnta</b> — your digital growth partner<br>
+        Halaman jualan untuk usaha kecil: katalog, harga, dan chat dalam satu tempat.
+      </div>
+      <div>
+        <b>Halaman</b><br>
+        <a href="#paket">Paket</a> · <a href="#proses">Proses</a> · <a href="#contoh">Contoh</a> · <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <b>Kontak</b><br>
+        WhatsApp (menunggu nomor bisnis)<br>
+        Senin–Sabtu · 09.00–20.00 WITA
+      </div>
+    </div>
+    <p class="fine">Prototipe tampilan untuk ditinjau. Nomor WhatsApp, domain, dan tautan sosial belum aktif. Harga adalah titik mulai dan rincian termasuk/tidak termasuk dikirim saat konsultasi.</p>
+  </div>
+</footer>
+
+<a class="fab" href="#kontak" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.94-4.39-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.37.26-.29.58-.36.77-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.26.09 1.67.79 1.96.93.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+  Chat
+</a>
+
+<div class="themepick" role="group" aria-label="Pilih palet warna">
+  <span>Warna</span>
+  <button type="button" data-set-theme="maroon" class="on">A · Marun</button>
+  <button type="button" data-set-theme="forest">B · Hijau</button>
+  <button type="button" data-set-theme="toska">C · Toska</button>
+</div>
+<div class="proto">prototipe · v0.1.1</div>
+<script>
+  (function(){
+    var btns = document.querySelectorAll('[data-set-theme]');
+    function setTheme(t){
+      document.documentElement.setAttribute('data-theme', t);
+      btns.forEach(function(b){ b.classList.toggle('on', b.dataset.setTheme === t); });
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ setTheme(b.dataset.setTheme); }); });
+    setTheme('maroon');
+  })();
+</script>
+
+</body>
+</html>

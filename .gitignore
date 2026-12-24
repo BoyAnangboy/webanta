@@ -1,0 +1,13 @@
+# Gambar portofolio
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Node
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
