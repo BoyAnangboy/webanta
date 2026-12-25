@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://boyanangboy.github.io/webanta/sitemap.xml
+Sitemap: https://webanta.my.id/sitemap.xml
