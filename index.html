@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>webAnta — jasa pembuatan website untuk usaha kecil</title>
 <meta name="description" content="webAnta membuat website untuk usaha kecil, properti, pertanian, dan jasa profesional. Rapi di HP, siap dipakai jualan. Konsultasi gratis lewat WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="webAnta">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="webAnta — jasa pembuatan website untuk usaha kecil">
+<meta property="og:description" content="Website profesional untuk usaha Anda. Rapi di HP, mudah dihubungi, siap membantu bisnis berkembang. Konsultasi awal gratis lewat WhatsApp.">
+<meta property="og:url" content="https://boyanangboy.github.io/webanta/">
+<meta property="og:image" content="https://boyanangboy.github.io/webanta/assets/sitp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="webAnta — jasa pembuatan website untuk usaha kecil">
+<meta name="twitter:description" content="Website profesional untuk usaha Anda. Rapi di HP, mudah dihubungi. Konsultasi awal gratis.">
+<meta name="twitter:image" content="https://boyanangboy.github.io/webanta/assets/sitp.png">
+<meta name="theme-color" content="#173b67">
+<link rel="canonical" href="https://boyanangboy.github.io/webanta/">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -812,6 +826,19 @@
     addEventListener('resize', build);
     build();
   })();
+</script>
+
+<!-- F9.3: penghitung kunjungan tanpa cookie, tanpa akun (abacus.jasoncameron.dev) -->
+<script>
+(function(){
+  try{
+    if(sessionStorage.getItem('wa_hit')) return;
+    sessionStorage.setItem('wa_hit','1');
+    var u='https://abacus.jasoncameron.dev/hit/webanta-boyanang/landing';
+    if(navigator.sendBeacon){ navigator.sendBeacon(u); }
+    else { fetch(u,{mode:'no-cors',keepalive:true}).catch(function(){}); }
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
